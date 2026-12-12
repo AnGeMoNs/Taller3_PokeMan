@@ -1267,6 +1267,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 325934915}
+  - component: {fileID: 325934916}
+  - component: {fileID: 325934917}
   m_Layer: 0
   m_Name: Gengar02
   m_TagString: Untagged
@@ -1290,6 +1292,38 @@ Transform:
   - {fileID: 2127865598}
   m_Father: {fileID: 664798080}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &325934916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 325934914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bd9d94f248bda643b4e64d92d5cfc14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GhostController
+  mazeGrid: {fileID: 613024480}
+  player: {fileID: 1991144880}
+  moveSpeed: 2.5
+  rotateGhost: 0
+--- !u!114 &325934917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 325934914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bd9d94f248bda643b4e64d92d5cfc14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GhostController
+  mazeGrid: {fileID: 0}
+  player: {fileID: 0}
+  moveSpeed: 2.5
+  rotateGhost: 0
 --- !u!1001 &387140345
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1573,9 +1607,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -1301414944784571153, guid: c2c7d57c174368542a9ff29f2619130f, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1301414944784571153, guid: c2c7d57c174368542a9ff29f2619130f, type: 3}
       propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -1301414944784571153, guid: c2c7d57c174368542a9ff29f2619130f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 016081319acbd4f4196f9e4772b8b7bc, type: 2}
+    - target: {fileID: -1301414944784571153, guid: c2c7d57c174368542a9ff29f2619130f, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -2445951853102290288, guid: c2c7d57c174368542a9ff29f2619130f, type: 3}
     - target: {fileID: 2774220344278030320, guid: c2c7d57c174368542a9ff29f2619130f, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.003
@@ -1864,6 +1910,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 789082286}
+  - component: {fileID: 789082287}
   m_Layer: 0
   m_Name: Gengar03
   m_TagString: Untagged
@@ -1887,6 +1934,22 @@ Transform:
   - {fileID: 1652160751}
   m_Father: {fileID: 664798080}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &789082287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 789082285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bd9d94f248bda643b4e64d92d5cfc14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GhostController
+  mazeGrid: {fileID: 613024480}
+  player: {fileID: 1991144880}
+  moveSpeed: 2.5
+  rotateGhost: 0
 --- !u!4 &802643099 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2774220344278030320, guid: c2c7d57c174368542a9ff29f2619130f, type: 3}
@@ -2437,6 +2500,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1280772497}
+  - component: {fileID: 1280772498}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -2459,6 +2523,32 @@ Transform:
   m_Children: []
   m_Father: {fileID: 404774158}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1280772498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280772496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 896c4e5130cddb44ba09da0bef1c66fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  player: {fileID: 1991144880}
+  collectibles: {fileID: 1957741449}
+  enemies: {fileID: 664798080}
+  pointsPerKetchup: 10
+  collectDistance: 0.35
+  damageDistance: 0.45
+  initialLives: 3
+  protectionTime: 1.5
+  score: 0
+  collectedKetchup: 0
+  totalKetchup: 0
+  lives: 3
+  hasWon: 0
+  hasLost: 0
 --- !u!1001 &1282214549
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3083,6 +3173,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1434330844}
+  - component: {fileID: 1434330845}
   m_Layer: 0
   m_Name: Gengar01
   m_TagString: Untagged
@@ -3106,6 +3197,22 @@ Transform:
   - {fileID: 143035374}
   m_Father: {fileID: 664798080}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1434330845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1434330843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bd9d94f248bda643b4e64d92d5cfc14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GhostController
+  mazeGrid: {fileID: 613024480}
+  player: {fileID: 1991144880}
+  moveSpeed: 2.5
+  rotateGhost: 0
 --- !u!4 &1503919835 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8253751134259570469, guid: af9190843749d9e439339c314a2518b0, type: 3}
