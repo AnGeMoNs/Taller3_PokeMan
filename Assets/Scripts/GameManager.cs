@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PlayerController player;
     [SerializeField] private Transform collectibles;
     [SerializeField] private Transform enemies;
+    [SerializeField] private AudioManager audioManager;
 
     [Header("Configuracion")]
     [SerializeField] private int pointsPerKetchup = 10;
@@ -105,6 +106,7 @@ public class GameManager : MonoBehaviour
                 "Se esperaban 3 Gengar."
             );
         }
+        audioManager?.BeginRound();
     }
 
     private void LateUpdate()
@@ -159,6 +161,8 @@ public class GameManager : MonoBehaviour
         collectedKetchup++;
 
         score += pointsPerKetchup;
+
+        audioManager?.PlayCollect();
 
         Debug.Log(
             "Ketchup: " +
@@ -239,10 +243,10 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        // Regresar los personajes al inicio
+        audioManager?.PlayDamage();
+
         ResetCharacters();
 
-        // Proteccion temporal
         protectionUntil =
             Time.time + protectionTime;
     }
@@ -280,7 +284,8 @@ public class GameManager : MonoBehaviour
             "VICTORIA! Puntuacion final: " + score
         );
 
-        // Detener el juego
+        audioManager?.PlayVictory();
+
         Time.timeScale = 0f;
     }
 
@@ -292,7 +297,8 @@ public class GameManager : MonoBehaviour
             "GAME OVER! Puntuacion final: " + score
         );
 
-        // Detener el juego
+        audioManager?.PlayDefeat();
+
         Time.timeScale = 0f;
     }
 
@@ -332,6 +338,8 @@ public class GameManager : MonoBehaviour
 
         // Reanudar el juego
         Time.timeScale = 1f;
+
+        audioManager?.BeginRound();
 
         Debug.Log("Partida reiniciada.");
     }
